@@ -1,4 +1,4 @@
-# Установка Telegram User MCP 0.1.1
+# Установка Telegram User MCP 0.1.2
 
 Это сервер для личного аккаунта Telegram, работающий через stdio.
 Для установки нужны Node.js 22 или новее, npm и доступ к Telegram.
@@ -6,8 +6,8 @@
 
 ## 1. Установите зависимости
 
-Скачайте `telegram-user-mcp-0.1.1.zip` из раздела Releases и распакуйте в постоянную
-папку. Либо клонируйте репозиторий и переключитесь на тег `v0.1.1`.
+Скачайте `telegram-user-mcp-0.1.2.zip` из раздела Releases и распакуйте в постоянную
+папку. Либо клонируйте репозиторий и переключитесь на тег `v0.1.2`.
 Откройте терминал в папке проекта и выполните:
 
 ```sh
@@ -15,7 +15,28 @@ npm ci
 npm test
 ```
 
-## 2. Создайте собственные настройки Telegram
+<a id="install-skill"></a>
+
+## 2. Установите навык Codex вместе с сервером
+
+Для установки в Codex нужны оба компонента. Сервер предоставляет инструменты Telegram, а навык `send-message` задаёт правила выбора адресата, ответа и оформления сообщения. Папка `skills/send-message` входит и в репозиторий, и в архив релиза.
+
+На macOS и Linux выполните из корня распакованного проекта или клона Git следующие команды.
+
+```sh
+skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skills_dir"
+if [ ! -e "$skills_dir/send-message" ]; then
+  cp -R skills/send-message "$skills_dir/"
+fi
+test -f "$skills_dir/send-message/SKILL.md"
+```
+
+На Windows скопируйте папку `skills/send-message` целиком в `%USERPROFILE%\.codex\skills\`. Если задана переменная `CODEX_HOME`, используйте папку `skills` внутри неё. Если у вас уже установлен персонализированный `send-message`, используйте имеющуюся копию.
+
+После настройки Telegram попросите в Codex `$send-message` подготовить черновик сообщения в Telegram.
+
+## 3. Создайте собственные настройки Telegram
 
 На [my.telegram.org](https://my.telegram.org/) откройте API development tools,
 создайте своё приложение и получите `api_id` и `api_hash`.
@@ -39,7 +60,7 @@ chmod 600 ~/.config/telegram-user-mcp/credentials.env
 В Windows выберите папку своего профиля и ограничьте доступ средствами ОС.
 Значение `~` в `TELEGRAM_SESSION_FILE` сервер разворачивает в домашнюю папку.
 
-## 3. Подключите MCP
+## 4. Подключите MCP
 
 Узнайте полный путь к Node: `command -v node` на macOS/Linux или `where.exe node`
 на Windows. В примерах ниже замените все пути `/ABSOLUTE/PATH/...` на реальные
@@ -77,7 +98,7 @@ tool_timeout_sec = 60
 или клиент. Сервер не загружает файл `.env` автоматически: его читает Node
 через параметр `--env-file`.
 
-## 4. Войдите под своим аккаунтом
+## 5. Войдите под своим аккаунтом
 
 Последовательно вызовите инструменты:
 

@@ -1,9 +1,8 @@
 # Telegram User MCP Server
 
-Локальный MCP для **личного аккаунта Telegram**, версия **0.1.1**.
-Подключается через MTProto / GramJS. Готовый архив содержит исходники и инструкции;
-Node.js и зависимости устанавливаются отдельно. Пользователь входит под своим
-аккаунтом. Чужих сессий, ключей и переписки в поставке нет.
+Локальный MCP для **личного аккаунта Telegram**, версия **0.1.2**.
+Работает через MTProto / GramJS. Для Codex устанавливайте сервер вместе с навыком
+`send-message` из папки `skills/send-message`. Навык входит в архив релиза.
 
 - [Установка и подключение на русском](docs/INSTALL.md)
 - [История изменений](CHANGELOG.md)
@@ -47,6 +46,8 @@ Telegram may rate-limit or flag unusual automation. Use this server for your own
 account and follow Telegram's Terms of Service.
 
 ## Setup
+
+For Codex, install the server and the bundled `send-message` skill together. Follow the [skill installation step](docs/INSTALL.md#install-skill).
 
 Install dependencies:
 

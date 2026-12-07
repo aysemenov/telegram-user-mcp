@@ -18,7 +18,12 @@ def git(*args):
 commit = git('rev-parse', '--verify', options.commit + '^{commit}').decode().strip()
 metadata = json.loads(git('show', commit + ':package.json'))
 version = metadata['version']
-fixed = {'.env.example', '.gitignore', 'README.md', 'CHANGELOG.md', 'package.json', 'package-lock.json', 'scripts/package-release.py'}
+fixed = {
+    '.env.example', '.gitignore', 'README.md', 'CHANGELOG.md',
+    'package.json', 'package-lock.json', 'scripts/package-release.py',
+    'skills/send-message/SKILL.md',
+    'skills/send-message/agents/openai.yaml',
+}
 tracked = git('ls-tree', '-r', '--name-only', commit).decode().splitlines()
 selected = sorted(name for name in tracked if name in fixed or (
     len(Path(name).parts) == 2 and (

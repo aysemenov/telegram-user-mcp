@@ -1,6 +1,6 @@
 {
   "name": "telegram-user-mcp-server",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for Telegram user accounts via MTProto.",
   "type": "module",
   "private": true,

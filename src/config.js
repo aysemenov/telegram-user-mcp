@@ -12,7 +12,7 @@ export function loadConfig(env = process.env) {
     sessionFile: expandHome(env.TELEGRAM_SESSION_FILE || DEFAULT_SESSION_FILE),
     deviceModel: env.TELEGRAM_DEVICE_MODEL || "Codex MCP",
     systemVersion: env.TELEGRAM_SYSTEM_VERSION || process.platform,
-    appVersion: env.TELEGRAM_APP_VERSION || "0.1.1",
+    appVersion: env.TELEGRAM_APP_VERSION || "0.1.2",
     connectionRetries: parseInteger(env.TELEGRAM_CONNECTION_RETRIES, 5),
   };
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Отправка сообщений"
+  short_description: "Отправка и ответы в мессенджерах"
+  default_prompt: "Use $send-message, чтобы отправить короткое сообщение коллеге в Time."

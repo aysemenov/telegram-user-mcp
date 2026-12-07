@@ -1,0 +1,17 @@
+node_modules/
+release/
+.env
+.env.*
+!.env.example
+credentials.env
+session.txt
+*.session
+*.session-journal
+.local/
+.cache/
+.codex/
+.DS_Store
+*.log
+
+*.env
+*.session-*

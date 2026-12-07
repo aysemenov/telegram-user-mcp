@@ -1,0 +1,24 @@
+{
+  "name": "telegram-user-mcp-server",
+  "version": "0.1.1",
+  "description": "MCP server for Telegram user accounts via MTProto.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "telegram-user-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "inspect": "npx @modelcontextprotocol/inspector node src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "telegram": "^2.26.22",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {}
+}
